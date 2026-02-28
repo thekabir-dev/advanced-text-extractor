@@ -1,0 +1,66 @@
+Invoice Extractor - Setup and Usage Instructions
+3️⃣ How others can set it up
+
+When someone clones your project:
+
+Create a virtual environment:
+----------------------------------------------------------
+python -m venv .venv
+pip install -r requirements.txt
+------------------------------------------------------------
+Step 1: Upgrade pip
+-------------------
+Ensure your Python package manager is up to date by running:
+
+    python -m pip install --upgrade pip
+
+---
+
+Step 2: Install Required Packages
+---------------------------------
+Install all dependencies listed in requirements.txt:
+
+    pip install -r requirements.txt
+
+Required packages include:
+- google-genai
+- pymupdf
+- python-dotenv
+- pydantic
+
+---
+
+Step 3: Create Gemini API Key and Configure Environment
+-------------------------------------------------------
+1. Go to Google AI Studio: https://aistudio.google.com
+2. Sign in with your Google account.
+3. Click on "Get API key" (top-left or sidebar).
+4. Select "Create API key in new project" (recommended) or choose an existing project.
+5. Copy the generated key immediately and store it securely.
+6. In your project folder, create a `.env` file.
+7. Paste your API key in the `.env` file as follows:
+
+    GEMINI_API_KEY=your_actual_api_key_here
+
+> Note: Keep this key secure. Do not commit the `.env` file to public repositories.
+
+---
+
+Step 4: Run the Script
+----------------------
+Execute the main Python script to process your invoice:
+
+    python main.py
+
+Make sure the virtual environment is activated if using one.
+
+---
+
+Step 5: Output
+--------------
+The script will generate an annotated PDF (e.g., `invoice_annotated.pdf`) highlighting detected fields such as:
+- Total Amount
+- Recipient Name
+- Tax Amount
+- Sender Name
+- Account Number
